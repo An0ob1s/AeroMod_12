@@ -1,0 +1,14 @@
+
+<UserControl x:Class="AeroMod.UI.Views.BranchEditor.CalculatedSectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Margin="10">
+    <TextBlock Text="Расчётные параметры" FontWeight="Bold" Margin="0,0,0,10"/>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="R расчёт:" Width="150"/><TextBox Text="{Binding ResistanceCalc, UpdateSourceTrigger=PropertyChanged}" Width="120"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="R факт:" Width="150"/><TextBox Text="{Binding ResistanceFact, UpdateSourceTrigger=PropertyChanged}" Width="120"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="Скорость:" Width="150"/><TextBox Text="{Binding AirVelocity, UpdateSourceTrigger=PropertyChanged}" Width="120"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="Q факт:" Width="150"/><TextBox Text="{Binding QFact, UpdateSourceTrigger=PropertyChanged}" Width="120"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="Q расчёт:" Width="150"/><TextBox Text="{Binding QCalc, UpdateSourceTrigger=PropertyChanged}" Width="120"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><TextBlock Text="Депрессия:" Width="150"/><TextBox Text="{Binding Depression, UpdateSourceTrigger=PropertyChanged}" Width="120"/></StackPanel>
+  </StackPanel>
+</UserControl>

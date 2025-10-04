@@ -1,0 +1,33 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroMod.Domain", "AeroMod.Domain\AeroMod.Domain.csproj", "{430F13EF-EB0F-4DC5-8661-25E733A84491}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroMod.UI", "AeroMod.UI\AeroMod.UI.csproj", "{FA17F0BF-6D1B-4280-A598-E41CB6529665}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AeroMod.Tests", "AeroMod.Tests\AeroMod.Tests.csproj", "{5C0B8D7A-977B-4B4E-9EF6-543F80A4D8C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{430F13EF-EB0F-4DC5-8661-25E733A84491}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{430F13EF-EB0F-4DC5-8661-25E733A84491}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{430F13EF-EB0F-4DC5-8661-25E733A84491}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{430F13EF-EB0F-4DC5-8661-25E733A84491}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FA17F0BF-6D1B-4280-A598-E41CB6529665}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA17F0BF-6D1B-4280-A598-E41CB6529665}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA17F0BF-6D1B-4280-A598-E41CB6529665}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA17F0BF-6D1B-4280-A598-E41CB6529665}.Release|Any CPU.Build.0 = Release|Any CPU
+	{5C0B8D7A-977B-4B4E-9EF6-543F80A4D8C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+	{5C0B8D7A-977B-4B4E-9EF6-543F80A4D8C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	{5C0B8D7A-977B-4B4E-9EF6-543F80A4D8C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	{5C0B8D7A-977B-4B4E-9EF6-543F80A4D8C4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,1402 @@
+<Window x:Class="AeroMod.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:helpers="clr-namespace:AeroMod.UI.Helpers"
+        xmlns:conv="clr-namespace:AeroMod.UI.Converters"   
+        xmlns:ent="clr-namespace:AeroMod.Domain.Entities;assembly=AeroMod.Domain"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="AeroMod" Height="900" Width="1400"
+        Background="{StaticResource WindowBackgroundBrush}"
+        SnapsToDevicePixels="True"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Enum SensorType -->
+        <ObjectDataProvider x:Key="SensorTypes" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="ent:SensorType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <!-- Конвертеры -->
+
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <!-- алиас -->
+
+        <conv:EnumToBoolConverter x:Key="EnumToBoolConverter"/>
+        <conv:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
+
+        <conv:DoubleFlexibleConverter x:Key="DoubleFlexibleConverter"/>
+        <conv:DoubleFlexibleConverter x:Key="DoubleFlex"/>
+        <!-- алиас -->
+
+        <conv:PercentFlexibleConverter x:Key="PercentFlexibleConverter"/>
+        <conv:PercentFlexibleConverter x:Key="PercentFlex"/>
+        <!-- алиас -->
+
+        <conv:ValueToColorConverter x:Key="ValueToColorConverter"/>
+
+        <!-- BindingProxy для доступа к VM в шаблонах -->
+        <helpers:BindingProxy x:Key="Proxy" Data="{Binding}" />
+
+        <Pen x:Key="ToolbarIconPen"
+             Brush="{StaticResource AccentBrush}"
+             Thickness="1.5"
+             StartLineCap="Round"
+             EndLineCap="Round"
+             LineJoin="Round"/>
+
+        <!-- Иконки тулбара векторные -->
+        <DrawingImage x:Key="Icon2DImage">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFE5F2FF" Geometry="M2,2 L14,2 14,14 2,14 Z"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M2,7 H14"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M7,2 V14"/>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="Icon3DImage">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFE5F2FF" Geometry="M3,4 L9,1 15,4 15,12 9,15 3,12 Z"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M3,4 L9,7 15,4"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M3,12 L9,15 15,12"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M9,7 V15"/>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="IconCalcImage">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFE5F2FF" Geometry="M3,3 H15 V15 H3 Z"/>
+                    <GeometryDrawing Brush="#FF007AFF">
+                        <GeometryDrawing.Geometry>
+                            <PathGeometry Figures="M7,5 L12,8.5 7,12 Z"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <DrawingImage x:Key="IconSettingsImage">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#FFE5F2FF">
+                        <GeometryDrawing.Geometry>
+                            <EllipseGeometry Center="8,8" RadiusX="6" RadiusY="6"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FF007AFF">
+                        <GeometryDrawing.Geometry>
+                            <EllipseGeometry Center="8,8" RadiusX="3" RadiusY="3"/>
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M8,2 V4"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M12.5,4.5 L11.1,5.6"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M14,8 H12"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M12.5,11.5 L11.1,10.4"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M8,12 V14"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M4.4,11.5 L5.8,10.4"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M2,8 H4"/>
+                    <GeometryDrawing Brush="{x:Null}" Pen="{StaticResource ToolbarIconPen}" Geometry="M4.4,4.5 L5.8,5.6"/>
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+
+        <Style x:Key="CenteredCellText" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,2"/>
+        </Style>
+
+        <!-- Enum FanState -->
+        <ObjectDataProvider x:Key="FanStates" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="ent:FanState"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="63.96"/>
+            <RowDefinition Height="Auto" MinHeight="77"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Margin="-20,-19,-19,30"
+                Padding="12,6"
+                CornerRadius="12"
+                Background="{StaticResource ToolbarBackgroundBrush}"
+                BorderBrush="{StaticResource ToolbarBorderBrush}"
+                BorderThickness="1" RenderTransformOrigin="0.5,0.5">
+            <Border.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="0.055"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Border.RenderTransform>
+            <Menu Background="Transparent" BorderThickness="0">
+                <MenuItem Header="_Файл">
+                    <MenuItem Header="Создать модель" Command="{Binding NewModelCommand}"/>
+                    <MenuItem Header="Открыть" Command="{Binding OpenCommand}"/>
+                    <MenuItem Header="Сохранить" Command="{Binding SaveCommand}"/>
+                    <MenuItem Header="Импорт из..." Command="{Binding ImportCommand}"/>
+                    <Separator/>
+                    <MenuItem Header="Настройка справочников" Command="{Binding DictionariesCommand}"/>
+                    <MenuItem Header="Настройка OPC сервера" Command="{Binding OpcConfigCommand}"/>
+                    <Separator/>
+                    <MenuItem Header="Выход" Command="{Binding ExitCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="_Правка">
+                    <MenuItem Header="Добавить выработку" Command="{Binding AddBranchCommand}"/>
+                    <MenuItem Header="Добавить вентилятор" Command="{Binding AddFanCommand}"/>
+                    <MenuItem Header="Добавить узел" Command="{Binding AddNodeCommand}"/>
+                    <MenuItem Header="Добавить оборудование" Command="{Binding AddEquipmentCommand}"/>
+                    <MenuItem Header="Добавить перемычку" Command="{Binding AddDamperCommand}"/>
+                    <MenuItem Header="Добавить человека" Command="{Binding AddPersonCommand}"/>
+                    <MenuItem Header="Добавить датчик" Command="{Binding AddSensorCommand}"/>
+                    <Separator/>
+                    <MenuItem Header="Найти выработку" Command="{Binding FindBranchCommand}"/>
+                    <MenuItem Header="Найти узел" Command="{Binding FindNodeCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="Вид">
+                    <MenuItem Header="Цветовая схема">
+                        <MenuItem Header="По умолчанию" IsCheckable="True"
+                                  IsChecked="{Binding Mode, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Default}"
+                                  Command="{Binding ColorModeDefaultCommand}" />
+                        <MenuItem Header="Давление/Скорость" IsCheckable="True"
+                                  IsChecked="{Binding Mode, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Pressure}"
+                                  Command="{Binding ColorModeSpeedPressureCommand}" />
+                        <MenuItem Header="Температура" IsCheckable="True"
+                                  IsChecked="{Binding Mode, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Temperature}"
+                                  Command="{Binding ColorModeTemperatureCommand}" />
+                        <MenuItem Header="Газ" IsCheckable="True"
+                                  IsChecked="{Binding Mode, Converter={StaticResource EnumToBoolConverter}, ConverterParameter=Gas}"
+                                  Command="{Binding ColorModeGasCommand}" />
+                        <MenuItem Header="Колонки (выработки)">
+                            <MenuItem Header="Id" IsCheckable="True" IsChecked="{Binding ShowColumnBranchId}"/>
+                            <MenuItem Header="Пласт Id" IsCheckable="True" IsChecked="{Binding ShowColumnBranchPlastId}"/>
+                            <MenuItem Header="Узел начальный" IsCheckable="True" IsChecked="{Binding ShowColumnBranchStartNodeId}"/>
+                            <MenuItem Header="Узел конечный" IsCheckable="True" IsChecked="{Binding ShowColumnBranchEndNodeId}"/>
+                            <Separator/>
+                            <MenuItem Header="Название" IsCheckable="True" IsChecked="{Binding ShowColumnBranchName}"/>
+                            <Separator/>
+                            <MenuItem Header="Длина" IsCheckable="True" IsChecked="{Binding ShowColumnBranchLength}"/>
+                            <MenuItem Header="Сечение" IsCheckable="True" IsChecked="{Binding ShowColumnBranchCrossSection}"/>
+                            <MenuItem Header="Периметр" IsCheckable="True" IsChecked="{Binding ShowColumnBranchPerimeter}"/>
+                            <MenuItem Header="Угол" IsCheckable="True" IsChecked="{Binding ShowColumnBranchSlopeAngle}"/>
+                            <Separator/>
+                            <MenuItem Header="Крепь" IsCheckable="True" IsChecked="{Binding ShowColumnBranchSupportType}"/>
+                            <MenuItem Header="Категория" IsCheckable="True" IsChecked="{Binding ShowColumnBranchCategory}"/>
+                            <MenuItem Header="Геология" IsCheckable="True" IsChecked="{Binding ShowColumnBranchGeology}"/>
+                            <MenuItem Header="Состояние" IsCheckable="True" IsChecked="{Binding ShowColumnBranchState}"/>
+                            <Separator/>
+                            <MenuItem Header="R расч" IsCheckable="True" IsChecked="{Binding ShowColumnBranchResistanceCalc}"/>
+                            <MenuItem Header="R факт" IsCheckable="True" IsChecked="{Binding ShowColumnBranchResistanceFact}"/>
+                            <MenuItem Header="Скорость" IsCheckable="True" IsChecked="{Binding ShowColumnBranchAirVelocity}"/>
+                            <MenuItem Header="Q факт" IsCheckable="True" IsChecked="{Binding ShowColumnBranchQFact}"/>
+                            <MenuItem Header="Q расч" IsCheckable="True" IsChecked="{Binding ShowColumnBranchQCalc}"/>
+                            <MenuItem Header="Депрессия" IsCheckable="True" IsChecked="{Binding ShowColumnBranchDepression}"/>
+                            <MenuItem Header="Реверс" IsCheckable="True" IsChecked="{Binding ShowColumnBranchIsReverseFlow}"/>
+                            <Separator/>
+                            <MenuItem Header="Газовыделение" IsCheckable="True" IsChecked="{Binding ShowColumnBranchGasEmission}"/>
+                            <MenuItem Header="Дегазация" IsCheckable="True" IsChecked="{Binding ShowColumnBranchDegasification}"/>
+                            <MenuItem Header="Вода" IsCheckable="True" IsChecked="{Binding ShowColumnBranchWaterFlow}"/>
+                            <Separator/>
+                            <MenuItem Header="CH₄" IsCheckable="True" IsChecked="{Binding ShowColumnBranchMethanePercent}"/>
+                            <MenuItem Header="CO₂" IsCheckable="True" IsChecked="{Binding ShowColumnBranchCO2Percent}"/>
+                            <MenuItem Header="O₂" IsCheckable="True" IsChecked="{Binding ShowColumnBranchOxygenPercent}"/>
+                            <Separator/>
+                            <MenuItem Header="Шероховатость" IsCheckable="True" IsChecked="{Binding ShowColumnBranchRoughness}"/>
+                            <MenuItem Header="Утечки" IsCheckable="True" IsChecked="{Binding ShowColumnBranchLeakageCoeff}"/>
+                            <MenuItem Header="Пыль" IsCheckable="True" IsChecked="{Binding ShowColumnBranchDustIndex}"/>
+                            <MenuItem Header="Температура" IsCheckable="True" IsChecked="{Binding ShowColumnBranchAirTemperature}"/>
+                            <MenuItem Header="Влажность" IsCheckable="True" IsChecked="{Binding ShowColumnBranchHumidity}"/>
+                            <Separator/>
+                            <MenuItem Header="Обновлено (UTC)" IsCheckable="True" IsChecked="{Binding ShowColumnBranchLastUpdated}"/>
+                        </MenuItem>
+                        <MenuItem Header="Колонки (узлы)">
+                            <MenuItem Header="Id" IsCheckable="True" IsChecked="{Binding ShowColumnNodeId}"/>
+                            <MenuItem Header="X" IsCheckable="True" IsChecked="{Binding ShowColumnNodeX}"/>
+                            <MenuItem Header="Y" IsCheckable="True" IsChecked="{Binding ShowColumnNodeY}"/>
+                            <MenuItem Header="Z" IsCheckable="True" IsChecked="{Binding ShowColumnNodeZ}"/>
+                            <MenuItem Header="Давление (Па)" IsCheckable="True" IsChecked="{Binding ShowColumnNodePressure}"/>
+                            <MenuItem Header="Скорость (м/с)" IsCheckable="True" IsChecked="{Binding ShowColumnNodeVelocity}"/>
+                            <MenuItem Header="Тип" IsCheckable="True" IsChecked="{Binding ShowColumnNodeType}"/>
+                        </MenuItem>
+
+
+                        <MenuItem Header="Колонки (вентиляторы)">
+                            <MenuItem Header="Id" IsCheckable="True" IsChecked="{Binding ShowColumnFanId}"/>
+                            <MenuItem Header="Название" IsCheckable="True" IsChecked="{Binding ShowColumnFanName}"/>
+                            <MenuItem Header="Мощность" IsCheckable="True" IsChecked="{Binding ShowColumnFanPower}"/>
+                            <MenuItem Header="Производительность" IsCheckable="True" IsChecked="{Binding ShowColumnFanCapacity}"/>
+                            <MenuItem Header="Давление" IsCheckable="True" IsChecked="{Binding ShowColumnFanPressure}"/>
+                            <MenuItem Header="КПД" IsCheckable="True" IsChecked="{Binding ShowColumnFanEfficiency}"/>
+                            <MenuItem Header="Состояние" IsCheckable="True" IsChecked="{Binding ShowColumnFanState}"/>
+                        </MenuItem>
+                        <MenuItem Header="Колонки (перемычки)">
+                            <MenuItem Header="Id" IsCheckable="True" IsChecked="{Binding ShowColumnDamperId}"/>
+                            <MenuItem Header="Тип" IsCheckable="True" IsChecked="{Binding ShowColumnDamperType}"/>
+                            <MenuItem Header="Состояние" IsCheckable="True" IsChecked="{Binding ShowColumnDamperState}"/>
+                            <MenuItem Header="Открытие (%)" IsCheckable="True" IsChecked="{Binding ShowColumnDamperOpening}"/>
+                        </MenuItem>
+                        <MenuItem Header="Колонки (люди)">
+                            <MenuItem Header="Id" IsCheckable="True" IsChecked="{Binding ShowColumnPersonId}" />
+                            <MenuItem Header="ФИО" IsCheckable="True" IsChecked="{Binding ShowColumnPersonName}" />
+                            <MenuItem Header="Скорость" IsCheckable="True" IsChecked="{Binding ShowColumnPersonSpeed}" />
+                            <MenuItem Header="Выносливость" IsCheckable="True" IsChecked="{Binding ShowColumnPersonStrength}" />
+                            <MenuItem Header="Роль" IsCheckable="True" IsChecked="{Binding ShowColumnPersonRole}" />
+                        </MenuItem>
+                    </MenuItem>
+
+                    <!-- Управление таблицами -->
+                    <MenuItem Header="Таблицы">
+                        <MenuItem Header="Выработки" IsCheckable="True" IsChecked="{Binding ShowBranchesTable}" />
+                        <MenuItem Header="Узлы" IsCheckable="True" IsChecked="{Binding ShowNodesTable}" />
+                        <MenuItem Header="Вентиляторы" IsCheckable="True" IsChecked="{Binding ShowFansTable}" />
+                    </MenuItem>
+
+                    <!-- Управление колонками -->
+                    <MenuItem Header="Колонки (выработки)">
+                        <MenuItem Header="Длина" IsCheckable="True" IsChecked="{Binding ShowColumnLength}"/>
+                        <MenuItem Header="Сечение" IsCheckable="True" IsChecked="{Binding ShowColumnCrossSection}"/>
+                        <MenuItem Header="Периметр" IsCheckable="True" IsChecked="{Binding ShowColumnPerimeter}"/>
+                        <MenuItem Header="Сопротивление" IsCheckable="True" IsChecked="{Binding ShowColumnResistance}"/>
+                        <MenuItem Header="Скорость" IsCheckable="True" IsChecked="{Binding ShowColumnVelocity}"/>
+                        <MenuItem Header="Метан" IsCheckable="True" IsChecked="{Binding ShowColumnMethane}"/>
+                        <MenuItem Header="CO₂" IsCheckable="True" IsChecked="{Binding ShowColumnCO2}"/>
+                        <MenuItem Header="O₂" IsCheckable="True" IsChecked="{Binding ShowColumnOxygen}"/>
+                    </MenuItem>
+                    <MenuItem Header="Колонки (узлы)">
+                        <MenuItem Header="X" IsCheckable="True" IsChecked="{Binding ShowColumnNodeX}"/>
+                        <MenuItem Header="Y" IsCheckable="True" IsChecked="{Binding ShowColumnNodeY}"/>
+                        <MenuItem Header="Z" IsCheckable="True" IsChecked="{Binding ShowColumnNodeZ}"/>
+                        <MenuItem Header="Тип" IsCheckable="True" IsChecked="{Binding ShowColumnNodeType}"/>
+                    </MenuItem>
+                    <MenuItem Header="Колонки (вентиляторы)">
+                        <MenuItem Header="Название" IsCheckable="True" IsChecked="{Binding ShowColumnFanName}"/>
+                        <MenuItem Header="Мощность" IsCheckable="True" IsChecked="{Binding ShowColumnFanPower}"/>
+                        <MenuItem Header="Производительность" IsCheckable="True" IsChecked="{Binding ShowColumnFanCapacity}"/>
+                        <MenuItem Header="Давление" IsCheckable="True" IsChecked="{Binding ShowColumnFanPressure}"/>
+                        <MenuItem Header="КПД" IsCheckable="True" IsChecked="{Binding ShowColumnFanEfficiency}"/>
+                    </MenuItem>
+                </MenuItem>
+
+                <MenuItem Header="_Инструменты">
+                    <MenuItem Header="Сравнение сценариев" Command="{Binding CompareScenariosCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="_Отчёт">
+                    <MenuItem Header="Расчётные отчёты" Command="{Binding ReportsCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="_Справка">
+                    <MenuItem Header="Описание программы" Command="{Binding AboutCommand}"/>
+                    <MenuItem Header="Инструкция" Command="{Binding ManualCommand}"/>
+                    <MenuItem Header="Литература" Command="{Binding LiteratureCommand}"/>
+                    <MenuItem Header="Лицензия" Command="{Binding LicenseCommand}"/>
+                </MenuItem>
+            </Menu>
+        </Border>
+
+        <Border
+                Margin="-20,32,-20,47"
+                Padding="8"
+                CornerRadius="12"
+                Background="{StaticResource ToolbarBackgroundBrush}"
+                BorderBrush="{StaticResource ToolbarBorderBrush}"
+                BorderThickness="1" Grid.RowSpan="2">
+            <ToolBar Background="Transparent" BorderThickness="0" Margin="-12,-13,12,14">
+                <Button Style="{StaticResource ToolbarIconButtonStyle}"
+                        Content="2D"
+                        Tag="{StaticResource Icon2DImage}"
+                        Command="{Binding Show2DCommand}"/>
+                <Button Style="{StaticResource ToolbarIconButtonStyle}"
+                        Content="3D"
+                        Tag="{StaticResource Icon3DImage}"
+                        Command="{Binding Show3DCommand}"/>
+                <Separator/>
+                <Button Style="{StaticResource ToolbarIconButtonStyle}"
+                        Content="Расчёт"
+                        Tag="{StaticResource IconCalcImage}"
+                        Command="{Binding RunCalcCommand}"/>
+                <Button Style="{StaticResource ToolbarIconButtonStyle}"
+                        Content="Настройки"
+                        Tag="{StaticResource IconSettingsImage}"
+                        Command="{Binding SettingsCommand}"/>
+            </ToolBar>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,61,0,0" Grid.RowSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="284"/>
+                <ColumnDefinition Width="0"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="16" Margin="-18,-52,34,-18">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBox Grid.Row="0" Margin="0,0,0,12"/>
+
+                    <TreeView Grid.Row="1" ItemsSource="{Binding Mines}">
+                        <TreeView.Resources>
+                            <!-- Шахта -->
+                            <HierarchicalDataTemplate DataType="{x:Type ent:Mine}" ItemsSource="{Binding Plasts}">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                            </HierarchicalDataTemplate>
+
+                            <!-- Пласт -->
+                            <HierarchicalDataTemplate DataType="{x:Type ent:Plast}" ItemsSource="{Binding Branches}">
+                                <TextBlock Text="{Binding Name}" Foreground="DarkSlateGray"/>
+                            </HierarchicalDataTemplate>
+
+                            <!-- Выработка -->
+                            <HierarchicalDataTemplate DataType="{x:Type ent:Branch}" ItemsSource="{Binding Children}">
+                                <TextBlock Text="{Binding Name}" Foreground="Black"/>
+                            </HierarchicalDataTemplate>
+
+                            <!-- Узел -->
+                            <DataTemplate DataType="{x:Type ent:Node}">
+                                <TextBlock Text="{Binding Name}" Foreground="DarkBlue"/>
+                            </DataTemplate>
+
+                            <!-- Оборудование -->
+                            <DataTemplate DataType="{x:Type ent:Equipment}">
+                                <TextBlock Text="{Binding Name}" Foreground="DarkGreen"/>
+                            </DataTemplate>
+
+                            <!-- Датчик -->
+                            <DataTemplate DataType="{x:Type ent:Sensor}">
+                                <TextBlock Text="{Binding Type, Converter={StaticResource EnumDescriptionConverter}}" Foreground="DarkOrange"/>
+                            </DataTemplate>
+
+                            <!-- Человек -->
+                            <DataTemplate DataType="{x:Type ent:Person}">
+                                <TextBlock Text="{Binding Name}" Foreground="DarkRed"/>
+                            </DataTemplate>
+
+                            <!-- Вентилятор -->
+                            <DataTemplate DataType="{x:Type ent:Fan}">
+                                <TextBlock Text="{Binding Name}" Foreground="DarkViolet"/>
+                            </DataTemplate>
+
+                            <!-- Перемычка -->
+                            <DataTemplate DataType="{x:Type ent:Damper}">
+                                <TextBlock Text="{Binding Type, Converter={StaticResource EnumDescriptionConverter}}" Foreground="Gray"/>
+                            </DataTemplate>
+                        </TreeView.Resources>
+                    
+        <TreeView.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Добавить шахту" Command="{Binding AddMineCommand}"/>
+                <MenuItem Header="Добавить пласт" Command="{Binding AddPlastCommand}"
+                          CommandParameter="{Binding PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                <Separator/>
+                <MenuItem Header="Редактировать" Command="{Binding EditNodeCommand}"
+                          CommandParameter="{Binding PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                <MenuItem Header="Удалить" Command="{Binding DeleteNodeCommand}"
+                          CommandParameter="{Binding PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+            </ContextMenu>
+        </TreeView.ContextMenu>
+    </TreeView>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="255,-52,-18,8" Grid.ColumnSpan="3">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="200"/>
+                    </Grid.RowDefinitions>
+
+                    <TabControl Grid.Row="0" SelectedIndex="{Binding SelectedTabIndex}" Margin="0,0,24,190" Grid.RowSpan="2">
+
+                        <TabItem Header="Выработки">
+                            <DataGrid ItemsSource="{Binding BranchesVm}"
+              AutoGenerateColumns="False"
+              SelectedItem="{Binding SelectedBranchVm, Mode=TwoWay}"
+              Visibility="{Binding ShowBranchesTable, Converter={StaticResource BoolToVis}}"
+              IsReadOnly="True"
+              CanUserAddRows="False"
+              CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown"
+                                             Handler="OnDataGridRowRightClick"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsReverseFlow}" Value="True">
+                                                <Setter Property="Background" Value="#FFFFD6D6"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Добавить выработку" Command="{Binding AddBranchCommand}"/>
+                                        <MenuItem Header="Добавить узел" Command="{Binding AddNodeCommand}"/>
+                                        <Separator/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditBranchCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeleteBranchCommand}"/>
+                                        <Separator/>
+                                        <MenuItem Header="Рассчитать" Command="{Binding RunCalcCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+
+                                    <!-- Id -->
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Пласт Id -->
+
+                                    <!-- Скорость -->
+                                    <DataGridTextColumn Header="Скорость (м/с)" Binding="{Binding AirVelocity, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnNodeVelocity, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Реверс -->
+                                    <DataGridCheckBoxColumn Header="Реверс" Binding="{Binding IsReverseFlow}" IsReadOnly="True">
+                                        <DataGridCheckBoxColumn.ElementStyle>
+                                            <Style TargetType="CheckBox">
+                                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchIsReverseFlow, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridCheckBoxColumn.ElementStyle>
+                                    </DataGridCheckBoxColumn>
+                                    <DataGridTextColumn Header="Пласт Id" Binding="{Binding PlastId}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchPlastId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Узел начальный -->
+                                    <DataGridTextColumn Header="Узел начальный" Binding="{Binding StartNodeId}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchStartNodeId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Узел конечный -->
+                                    <DataGridTextColumn Header="Узел конечный" Binding="{Binding EndNodeId}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchEndNodeId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Название -->
+                                    <DataGridTextColumn Header="Название" Binding="{Binding Name}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchName, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Длина -->
+                                    <DataGridTextColumn Header="Длина (м)" Binding="{Binding Length, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchLength, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Сечение -->
+                                    <DataGridTextColumn Header="Сечение (м²)" Binding="{Binding CrossSectionArea, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchCrossSection, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Периметр -->
+                                    <DataGridTextColumn Header="Периметр (м)" Binding="{Binding Perimeter, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchPerimeter, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Угол наклона -->
+                                    <DataGridTextColumn Header="Угол (°)" Binding="{Binding SlopeAngle, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchSlopeAngle, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Тип крепи -->
+                                    <DataGridTextColumn Header="Крепь" Binding="{Binding SupportType, Converter={StaticResource EnumDescriptionConverter}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchSupportType, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Категория -->
+                                    <DataGridTextColumn Header="Категория" Binding="{Binding Category}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchCategory, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Геология -->
+                                    <DataGridTextColumn Header="Геология" Binding="{Binding Geology}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchGeology, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Состояние -->
+                                    <DataGridTextColumn Header="Состояние" Binding="{Binding State, Converter={StaticResource EnumDescriptionConverter}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchState, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- R расч -->
+                                    <DataGridTextColumn Header="R расч (Па·с²/м⁶)" Binding="{Binding ResistanceCalc, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchResistanceCalc, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- R факт -->
+                                    <DataGridTextColumn Header="R факт (Па·с²/м⁶)" Binding="{Binding ResistanceFact, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchResistanceFact, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Скорость -->
+                                    <DataGridTextColumn Header="Скорость (м/с)" Binding="{Binding AirVelocity, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchAirVelocity, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Q факт -->
+                                    <DataGridTextColumn Header="Q факт (м³/с)" Binding="{Binding QFact, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchQFact, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Q расч -->
+                                    <DataGridTextColumn Header="Q расч (м³/с)" Binding="{Binding QCalc, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchQCalc, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Депрессия -->
+                                    <DataGridTextColumn Header="Депрессия (Па)" Binding="{Binding Depression, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchDepression, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Газовыделение -->
+                                    <DataGridTextColumn Header="Газовыделение (м³/с)" Binding="{Binding GasEmission, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchGasEmission, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Дегазация -->
+                                    <DataGridTextColumn Header="Дегазация (%)" Binding="{Binding Degasification, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchDegasification, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Вода -->
+                                    <DataGridTextColumn Header="Вода (м³/ч)" Binding="{Binding WaterFlow, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchWaterFlow, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- CH4 -->
+                                    <DataGridTextColumn Header="CH₄ (%)" Binding="{Binding MethanePercent, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchMethanePercent, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- CO2 -->
+                                    <DataGridTextColumn Header="CO₂ (%)" Binding="{Binding CO2Percent, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchCO2Percent, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- O2 -->
+                                    <DataGridTextColumn Header="O₂ (%)" Binding="{Binding OxygenPercent, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchOxygenPercent, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Шероховатость -->
+                                    <DataGridTextColumn Header="Шероховатость (мм)" Binding="{Binding Roughness, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchRoughness, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Утечки -->
+                                    <DataGridTextColumn Header="Утечки (%)" Binding="{Binding LeakageCoeff, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchLeakageCoeff, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Пыль -->
+                                    <DataGridTextColumn Header="Пыль (индекс)" Binding="{Binding DustIndex, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchDustIndex, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Температура -->
+                                    <DataGridTextColumn Header="Температура (°C)" Binding="{Binding AirTemperature, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchAirTemperature, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Влажность -->
+                                    <DataGridTextColumn Header="Влажность (%)" Binding="{Binding Humidity, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchHumidity, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Обновлено -->
+                                    <DataGridTextColumn Header="Обновлено (UTC)" Binding="{Binding LastUpdated, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnBranchLastUpdated, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+
+
+                        <!-- Узлы -->
+                        <TabItem Header="Узлы">
+                            <DataGrid ItemsSource="{Binding NodesVm}"
+              AutoGenerateColumns="False"
+              SelectedItem="{Binding SelectedNodeVm, Mode=TwoWay}"
+              Visibility="{Binding ShowNodesTable, Converter={StaticResource BoolToVis}}"
+              IsReadOnly="True"
+              CanUserAddRows="False"
+              CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnDataGridRowRightClick"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Добавить узел" Command="{Binding AddNodeCommand}"/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditNodeCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeleteNodeCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+
+                                    <!-- Id -->
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnNodeId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- X -->
+                                    <DataGridTextColumn Header="X" Binding="{Binding X, Converter={StaticResource DoubleFlex}}"/>
+                                    <!-- Y -->
+                                    <DataGridTextColumn Header="Y" Binding="{Binding Y, Converter={StaticResource DoubleFlex}}"/>
+                                    <!-- Z -->
+                                    <DataGridTextColumn Header="Z" Binding="{Binding Z, Converter={StaticResource DoubleFlex}}"/>
+                                    <!-- Тип -->
+                                    <DataGridTextColumn Header="Тип" Binding="{Binding Type, Converter={StaticResource EnumDescriptionConverter}}"/>
+
+                                    <!-- Давление -->
+                                    <DataGridTextColumn Header="Давление (Па)" Binding="{Binding Pressure, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnNodePressure, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+                        <!-- Вентиляторы -->
+                        <TabItem Header="Вентиляторы">
+                            <DataGrid ItemsSource="{Binding FansVm}"
+            AutoGenerateColumns="False"
+            SelectedItem="{Binding SelectedFanVm, Mode=TwoWay}"
+            Visibility="{Binding ShowFansTable, Converter={StaticResource BoolToVis}}"
+            IsReadOnly="True"
+            CanUserAddRows="False"
+            CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnDataGridRowRightClick"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Добавить вентилятор" Command="{Binding AddFanCommand}"/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditFanCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeleteFanCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+
+                                    <!-- Название -->
+                                    <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                                    <!-- Штрек -->
+                                    <DataGridTextColumn Header="Штрек" Binding="{Binding BranchId}" />
+
+                                    <!-- Координаты -->
+                                    <DataGridTextColumn Header="X"
+                    Binding="{Binding X, UpdateSourceTrigger=PropertyChanged}" />
+                                    <DataGridTextColumn Header="Y"
+                    Binding="{Binding Y, UpdateSourceTrigger=PropertyChanged}" />
+                                    <DataGridTextColumn Header="Z"
+                    Binding="{Binding Z, UpdateSourceTrigger=PropertyChanged}" />
+
+
+                                    <!-- Мощность (кВт) -->
+                                    <DataGridTextColumn Header="Мощность (кВт)"
+                    Binding="{Binding Power,
+                                      Converter={StaticResource DoubleFlex},
+                                      UpdateSourceTrigger=PropertyChanged,
+                                      ValidatesOnExceptions=True,
+                                      NotifyOnValidationError=True}" />
+
+                                    <!-- Производительность (м³/с) -->
+                                    <DataGridTextColumn Header="Производительность (м³/с)"
+                    Binding="{Binding Capacity,
+                                      Converter={StaticResource DoubleFlex},
+                                      UpdateSourceTrigger=PropertyChanged,
+                                      ValidatesOnExceptions=True,
+                                      NotifyOnValidationError=True}" />
+
+                                    <!-- Давление (Па) -->
+                                    <DataGridTextColumn Header="Давление (Па)"
+                    Binding="{Binding Pressure,
+                                      Converter={StaticResource DoubleFlex},
+                                      UpdateSourceTrigger=PropertyChanged,
+                                      ValidatesOnExceptions=True,
+                                      NotifyOnValidationError=True}" />
+
+                                    <!-- КПД (%) — хранится 0..1, редактируется 0..100 -->
+                                    <DataGridTextColumn Header="КПД (%)"
+                    Binding="{Binding Efficiency,
+                                      Converter={StaticResource PercentFlex},
+                                      UpdateSourceTrigger=PropertyChanged,
+                                      ValidatesOnExceptions=True,
+                                      NotifyOnValidationError=True}" />
+
+                                    <!-- Время пуска (с) -->
+                                    <DataGridTextColumn Header="Время пуска (с)"
+                    Binding="{Binding SwitchTime,
+                                      Converter={StaticResource DoubleFlex},
+                                      UpdateSourceTrigger=PropertyChanged,
+                                      ValidatesOnExceptions=True,
+                                      NotifyOnValidationError=True}" />
+
+                                    <!-- Угол лопаток (°) -->
+                                    <DataGridTextColumn Header="Угол лопаток (°)"
+                    Binding="{Binding BladeAngle,
+                                      Converter={StaticResource DoubleFlex},
+                                      UpdateSourceTrigger=PropertyChanged,
+                                      ValidatesOnExceptions=True,
+                                      NotifyOnValidationError=True}" />
+
+                                    <!-- Состояние (enum) -->
+                                    <DataGridTextColumn Header="Состояние" Binding="{Binding State, Converter={StaticResource EnumDescriptionConverter}}" />
+
+
+
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+
+
+
+                        <!-- Остальные вкладки: Перемычки, Оборудование, Люди, Датчики -->
+                        <TabItem Header="Перемычки">
+                            <DataGrid ItemsSource="{Binding DampersVm}"
+              AutoGenerateColumns="False"
+              SelectedItem="{Binding SelectedDamperVm, Mode=TwoWay}"
+              Visibility="{Binding ShowDampersTable, Converter={StaticResource BoolToVis}}"
+              IsReadOnly="True"
+              CanUserAddRows="False"
+              CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnDataGridRowRightClick"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Добавить перемычку" Command="{Binding AddDamperCommand}"/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditDamperCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeleteDamperCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+
+                                    <!-- Id -->
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnDamperId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Штрек -->
+                                    <DataGridTextColumn Header="Штрек" Binding="{Binding BranchId}" />
+
+                                    <!-- Координаты -->
+                                    <DataGridTextColumn Header="X" Binding="{Binding X, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Y" Binding="{Binding Y, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Z" Binding="{Binding Z, Converter={StaticResource DoubleFlex}}" />
+
+                                    <!-- Тип -->
+                                    <DataGridTextColumn Header="Тип" Binding="{Binding Type, Converter={StaticResource EnumDescriptionConverter}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnDamperType, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Состояние -->
+                                    <DataGridTextColumn Header="Состояние" Binding="{Binding FailState, Converter={StaticResource EnumDescriptionConverter}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnDamperState, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Открытие -->
+                                    <DataGridTextColumn Header="Открытие (%)" Binding="{Binding Opening, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnDamperOpening, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                        <TabItem Header="Оборудование">
+                            <DataGrid ItemsSource="{Binding EquipmentsVm}" AutoGenerateColumns="False"
+                              SelectedItem="{Binding SelectedEquipmentVm, Mode=TwoWay}"
+                              IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnDataGridRowRightClick"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Добавить оборудование" Command="{Binding AddEquipmentCommand}"/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditEquipmentCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeleteEquipmentCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+                                    <!-- Id -->
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True" />
+
+                                    <!-- Название -->
+                                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" />
+
+                                    <!-- Выработка (Branch) -->
+                                    <DataGridTextColumn Header="Штрек" Binding="{Binding BranchId}" />
+
+                                    <!-- Координаты -->
+                                    <DataGridTextColumn Header="X" Binding="{Binding X, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Y" Binding="{Binding Y, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Z" Binding="{Binding Z, Converter={StaticResource DoubleFlex}}" />
+
+                                    <!-- Остальные параметры -->
+                                    <DataGridTextColumn Header="Тип" Binding="{Binding Category, Converter={StaticResource EnumDescriptionConverter}}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                        <TabItem Header="Люди">
+                            <DataGrid ItemsSource="{Binding PersonsVm}" AutoGenerateColumns="False"
+                              SelectedItem="{Binding SelectedPersonVm, Mode=TwoWay}"
+                              IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnDataGridRowRightClick"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Добавить человека" Command="{Binding AddPersonCommand}"/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditPersonCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeletePersonCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+                                    <!-- Id -->
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnPersonId, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- ФИО -->
+                                    <DataGridTextColumn Header="ФИО" Binding="{Binding Name}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnPersonName, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Скорость -->
+                                    <DataGridTextColumn Header="Скорость (м/с)" Binding="{Binding Speed, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnPersonSpeed, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Выносливость -->
+                                    <DataGridTextColumn Header="Выносливость" Binding="{Binding StrengthLevel, Converter={StaticResource DoubleFlex}}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnPersonStrength, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+
+                                    <!-- Состояние -->
+                                    <DataGridTextColumn Header="Состояние" Binding="{Binding Condition}">
+                                        <DataGridTextColumn.ElementStyle>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource CenteredCellText}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DataContext.ShowColumnPersonRole, RelativeSource={RelativeSource AncestorType=DataGrid}}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </DataGridTextColumn.ElementStyle>
+                                    </DataGridTextColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                        <TabItem Header="Датчики">
+                            <DataGrid ItemsSource="{Binding SensorsVm}" AutoGenerateColumns="False"
+                              SelectedItem="{Binding SelectedSensorVm, Mode=TwoWay}"
+                              IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridRow">
+                                        <EventSetter Event="PreviewMouseRightButtonDown" Handler="OnDataGridRowRightClick"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="Добавить датчик" Command="{Binding AddSensorCommand}"/>
+                                        <MenuItem Header="Редактировать" Command="{Binding EditSensorCommand}"/>
+                                        <MenuItem Header="Удалить" Command="{Binding DeleteSensorCommand}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+                                    <!-- Id -->
+                                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True" />
+
+                                    <!-- Тэг -->
+                                    <DataGridTextColumn Header="Тэг" Binding="{Binding Tag}" />
+
+                                    <!-- Штрек -->
+                                    <DataGridTextColumn Header="Штрек" Binding="{Binding BranchId}" />
+
+                                    <!-- Координаты -->
+                                    <DataGridTextColumn Header="X" Binding="{Binding X, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Y" Binding="{Binding Y, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Z" Binding="{Binding Z, Converter={StaticResource DoubleFlex}}" />
+
+                                    <!-- Тип датчика -->
+                                    <DataGridTextColumn Header="Тип" Binding="{Binding Type, Converter={StaticResource EnumDescriptionConverter}}" />
+
+                                    <!-- Значения -->
+                                    <DataGridTextColumn Header="Значение" Binding="{Binding Value, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Порог" Binding="{Binding Threshold, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Аварийный порог" Binding="{Binding AlarmThreshold, Converter={StaticResource DoubleFlex}}" />
+                                    <DataGridTextColumn Header="Единицы" Binding="{Binding Units}" />
+                                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" IsReadOnly="True" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </TabItem>
+
+                    </TabControl>
+
+                    <Border Grid.Row="1" Background="#FBFCFE" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0">
+                        <Grid Margin="0,0,-43,-43">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="Журнал событий"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       Margin="16,12,16,4"/>
+
+                            <ListBox Grid.Row="1"
+                                     x:Name="LogList"
+                                     ItemsSource="{Binding EventLog}"
+                                     SelectionMode="Extended"
+                                     Margin="0,0,41,16">
+                                <!-- выделяем элемент под курсором при ПКМ -->
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <EventSetter Event="PreviewMouseRightButtonDown"
+                                                     Handler="OnLogItemRightClick"/>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+
+                                <ListBox.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Копировать строку" Click="CopyLogItem_Click"/>
+                                        <MenuItem Header="Копировать выделенное" Click="CopyLogSelected_Click"/>
+                                        <Separator/>
+                                        <MenuItem Header="Копировать всё" Click="CopyLogAll_Click"/>
+                                        <MenuItem Header="Очистить" Click="ClearLog_Click"/>
+                                    </ContextMenu>
+                                </ListBox.ContextMenu>
+                            </ListBox>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

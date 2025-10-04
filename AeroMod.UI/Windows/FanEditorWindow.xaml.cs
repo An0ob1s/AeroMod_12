@@ -1,0 +1,26 @@
+using System.Windows;
+using AeroMod.UI.ViewModels.Editors;
+
+namespace AeroMod.UI.Windows
+{
+    public partial class FanEditorWindow : Window
+    {
+        public FanEditorWindow(FanEditorViewModel viewModel)
+        {
+            InitializeComponent();
+            DataContext = viewModel;
+
+            viewModel.CloseAction = () =>
+            {
+                DialogResult = true;
+                Close();
+            };
+
+            viewModel.CancelAction = () =>
+            {
+                DialogResult = false;
+                Close();
+            };
+        }
+    }
+}

@@ -1,0 +1,591 @@
+<Window x:Class="AeroMod.UI.Windows.BranchEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:AeroMod.UI.Converters"
+        xmlns:ve="clr-namespace:AeroMod.UI.Views.BranchEditor"
+        Title="Редактор выработки"
+        Height="720"
+        Width="1080"
+        MinWidth="920"
+        MinHeight="640"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <conv:DoubleFlexibleConverter x:Key="DoubleFlex"/>
+        <conv:PercentFlexibleConverter x:Key="PercentFlex"/>
+        <conv:EnumDescriptionConverter x:Key="EnumDescription"/>
+
+        <Style x:Key="EditorLabelStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <Style x:Key="EditorTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="MinWidth" Value="160"/>
+        </Style>
+
+        <Style x:Key="ToolbarButton" TargetType="Button">
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Padding" Value="20,6"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="260"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="Сохранить"
+                        Style="{StaticResource ToolbarButton}"
+                        Command="{Binding SaveCommand}"
+                        ToolTip="Применить изменения и закрыть окно"/>
+                <Button Content="Отмена"
+                        Style="{StaticResource ToolbarButton}"
+                        Command="{Binding CancelCommand}"
+                        ToolTip="Закрыть окно без сохранения"/>
+                <Button Content="Пересчитать"
+                        Style="{StaticResource ToolbarButton}"
+                        Command="{Binding RecalculateCommand}"
+                        ToolTip="Запустить пересчёт модели"/>
+            </StackPanel>
+        </DockPanel>
+
+        <TabControl Grid.Row="1" Margin="0,0,0,12">
+            <TabItem Header="Общие параметры">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="ID выработки:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.Id, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Название:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Категория:" Style="{StaticResource EditorLabelStyle}"/>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding BranchCategories}"
+                                      SelectedItem="{Binding EditableBranch.Category, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumDescription}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Состояние:" Style="{StaticResource EditorLabelStyle}"/>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding BranchStates}"
+                                      SelectedItem="{Binding EditableBranch.State, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumDescription}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Тип крепи:" Style="{StaticResource EditorLabelStyle}"/>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding SupportTypes}"
+                                      SelectedItem="{Binding EditableBranch.SupportType, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumDescription}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Форма поперечного сечения:" Style="{StaticResource EditorLabelStyle}"/>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding BranchShapes}"
+                                      SelectedItem="{Binding EditableBranch.Shape, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumDescription}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Геология:" Style="{StaticResource EditorLabelStyle}"/>
+                            <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding GeologyTypes}"
+                                      SelectedItem="{Binding EditableBranch.Geology, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource EnumDescription}}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Площадь сечения, м²:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.CrossSectionArea, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Ширина сечения, м:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.CrossSectionWidth, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Высота сечения, м:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.CrossSectionHeight, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+                    
+        <!-- Дополнение: Начальная/Конечная выработка -->
+        <GroupBox Header="Узлы" Margin="0,8,0,0">
+            <Grid Margin="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Начальный узел:" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="0" Grid.Column="1"
+                          ItemsSource="{Binding AvailableNodes}"
+                          SelectedItem="{Binding SelectedStartNode, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Id}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Конечный узел:" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="2" Grid.Column="1"
+                          ItemsSource="{Binding AvailableNodes}"
+                          SelectedItem="{Binding SelectedEndNode, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Id}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </Grid>
+        </GroupBox>
+</StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Аэродинамика">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Шероховатость, мм:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.Roughness, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Утечки, %:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.LeakageCoeff, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource PercentFlex}}"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Пылевой индекс:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.DustIndex, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Газ и климат">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Газовыделение, м³/с:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.GasEmission, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Дегазация, %:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.Degasification, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource PercentFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Поток воды, м³/ч:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.WaterFlow, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="CO₂, %:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.CO2Percent, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="O₂, %:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.OxygenPercent, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Температура воздуха, °C:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.AirTemperature, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Влажность, %:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.Humidity, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource PercentFlex}}"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Расчётные параметры">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock/>
+                            <TextBlock Grid.Column="1" Text="Расчёт" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="Факт" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Длина выработки, м:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.BranchLength, Mode=OneWay, StringFormat=0.##}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding EditableBranch.Length, Mode=OneWay, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Периметр, м:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.CalculatedPerimeter, Mode=OneWay, StringFormat=0.##}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.Perimeter, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Dₕ, м:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.CalculatedHydraulicDiameter, Mode=OneWay, StringFormat=0.###}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding EditableBranch.HydraulicDiameter, Mode=OneWay, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Уклон, °:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.BranchSlope, Mode=OneWay, StringFormat=0.##}"/>
+                            <TextBlock Grid.Column="2"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Температура, °C:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBlock Grid.Column="1"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.AirTemperature, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Q, м³/с:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.CalculatedFlow, Mode=OneWay, StringFormat=0.##}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.QFact, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="R, Па·с²/м⁶:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.CalculatedResistance, Mode=OneWay, StringFormat=0.###}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     Text="{Binding EditableBranch.ResistanceFact, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Депрессия, Па:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.CalculatedDepression, Mode=OneWay, StringFormat=0.##}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding EditableBranch.Depression, Mode=OneWay, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="240"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Скорость воздуха, м/с:" Style="{StaticResource EditorLabelStyle}"/>
+                            <TextBox Grid.Column="1"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding SchemaViewModel.CalculatedVelocity, Mode=OneWay, StringFormat=0.##}"/>
+                            <TextBox Grid.Column="2"
+                                     Style="{StaticResource EditorTextBoxStyle}"
+                                     IsReadOnly="True"
+                                     Text="{Binding EditableBranch.AirVelocity, Mode=OneWay, Converter={StaticResource DoubleFlex}}"/>
+                        </Grid>
+
+                        <Button Content="Рассчитать"
+                                Width="180"
+                                HorizontalAlignment="Left"
+                                Command="{Binding SchemaViewModel.CalculateCommand}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        
+        <TabItem Header="Состав">
+            <Grid Margin="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TabControl Grid.Row="0">
+                    <TabItem Header="Вентиляторы (ВМП)">
+    <DataGrid ItemsSource="{Binding EditableBranch.Fans}" AutoGenerateColumns="False" CanUserAddRows="True" Margin="0,8,0,0">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Имя" Binding="{Binding Name}"/>
+            <DataGridTextColumn Header="Тип" Binding="{Binding Type}"/>
+            <DataGridTextColumn Header="Состояние" Binding="{Binding State}"/>
+            <DataGridTextColumn Header="X" Binding="{Binding X}"/>
+            <DataGridTextColumn Header="Y" Binding="{Binding Y}"/>
+            <DataGridTextColumn Header="Z" Binding="{Binding Z}"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</TabItem>
+                    <TabItem Header="Перемычки">
+    <DataGrid ItemsSource="{Binding EditableBranch.Dampers}" AutoGenerateColumns="False" CanUserAddRows="True" Margin="0,8,0,0">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Имя" Binding="{Binding Name}"/>
+            <DataGridTextColumn Header="Тип" Binding="{Binding Type}"/>
+            <DataGridTextColumn Header="Позиция, м" Binding="{Binding Position}"/>
+            <DataGridTextColumn Header="Открытие" Binding="{Binding Opening}"/>
+            <DataGridTextColumn Header="Kv" Binding="{Binding Kv}"/>
+            <DataGridTextColumn Header="Авар.сост." Binding="{Binding FailState}"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</TabItem>
+                    <TabItem Header="Датчики">
+    <DataGrid ItemsSource="{Binding EditableBranch.Sensors}" AutoGenerateColumns="False" CanUserAddRows="True" Margin="0,8,0,0">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Тэг" Binding="{Binding Tag}"/>
+            <DataGridTextColumn Header="Тип" Binding="{Binding Type}"/>
+            <DataGridTextColumn Header="Значение" Binding="{Binding Value}"/>
+            <DataGridTextColumn Header="Ед." Binding="{Binding Units}"/>
+            <DataGridTextColumn Header="Порог" Binding="{Binding AlarmThreshold}"/>
+            <DataGridTextColumn Header="X" Binding="{Binding X}"/>
+            <DataGridTextColumn Header="Y" Binding="{Binding Y}"/>
+            <DataGridTextColumn Header="Z" Binding="{Binding Z}"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</TabItem>
+                    <TabItem Header="Оборудование">
+    <DataGrid ItemsSource="{Binding EditableBranch.Equipments}" AutoGenerateColumns="False" CanUserAddRows="True" Margin="0,8,0,0">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Имя" Binding="{Binding Name}"/>
+            <DataGridTextColumn Header="Категория" Binding="{Binding Category}"/>
+            <DataGridTextColumn Header="X" Binding="{Binding X}"/>
+            <DataGridTextColumn Header="Y" Binding="{Binding Y}"/>
+            <DataGridTextColumn Header="Z" Binding="{Binding Z}"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</TabItem>
+                </TabControl>
+            </Grid>
+        </TabItem>
+</TabControl>
+
+        <ve:BranchSchemaView Grid.Row="2"
+                             DataContext="{Binding SchemaViewModel}"/>
+    </Grid>
+</Window>

@@ -1,0 +1,6 @@
+
+<UserControl x:Class="AeroMod.UI.Views.BranchEditor.PersonsSectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DataGrid ItemsSource="{Binding Persons}" AutoGenerateColumns="True" Margin="5"/>
+</UserControl>

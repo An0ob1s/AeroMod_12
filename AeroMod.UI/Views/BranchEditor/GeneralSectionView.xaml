@@ -1,0 +1,65 @@
+
+<UserControl x:Class="AeroMod.UI.Views.BranchEditor.GeneralSectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:domain="clr-namespace:AeroMod.Domain.Entities;assembly=AeroMod.Domain">
+  <UserControl.Resources>
+    <ObjectDataProvider x:Key="SupportTypeValues" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+      <ObjectDataProvider.MethodParameters>
+        <x:Type TypeName="domain:SupportType"/>
+      </ObjectDataProvider.MethodParameters>
+    </ObjectDataProvider>
+    <ObjectDataProvider x:Key="BranchCategoryValues" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+      <ObjectDataProvider.MethodParameters>
+        <x:Type TypeName="domain:BranchCategory"/>
+      </ObjectDataProvider.MethodParameters>
+    </ObjectDataProvider>
+    <ObjectDataProvider x:Key="BranchStateValues" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+      <ObjectDataProvider.MethodParameters>
+        <x:Type TypeName="domain:BranchState"/>
+      </ObjectDataProvider.MethodParameters>
+    </ObjectDataProvider>
+  </UserControl.Resources>
+  <StackPanel Margin="10">
+    <TextBlock Text="Общие параметры" FontWeight="Bold" Margin="0,0,0,10"/>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Название:" Width="150"/>
+      <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="220"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Длина, м:" Width="150"/>
+      <TextBox Text="{Binding Length, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Площадь сечения, м²:" Width="150"/>
+      <TextBox Text="{Binding CrossSectionArea, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Периметр, м:" Width="150"/>
+      <TextBox Text="{Binding Perimeter, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Уклон, °:" Width="150"/>
+      <TextBox Text="{Binding SlopeAngle, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+      <TextBlock Text="Категория:" Width="150"/>
+      <ComboBox Width="200"
+                ItemsSource="{Binding Source={StaticResource BranchCategoryValues}}"
+                SelectedItem="{Binding Category, Mode=TwoWay}"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Тип крепи:" Width="150"/>
+      <ComboBox Width="200"
+                ItemsSource="{Binding Source={StaticResource SupportTypeValues}}"
+                SelectedItem="{Binding SupportType, Mode=TwoWay}"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Состояние:" Width="150"/>
+      <ComboBox Width="200"
+                ItemsSource="{Binding Source={StaticResource BranchStateValues}}"
+                SelectedItem="{Binding State, Mode=TwoWay}"/>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

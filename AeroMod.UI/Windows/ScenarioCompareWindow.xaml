@@ -1,0 +1,19 @@
+
+<Window x:Class="AeroMod.UI.Windows.ScenarioCompareWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сравнение сценариев" Height="700" Width="1100"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <GroupBox Header="Базовая модель" Margin="4">
+            <ListBox x:Name="BaseList"/>
+        </GroupBox>
+        <GroupBox Header="Сценарная модель" Grid.Column="1" Margin="4">
+            <ListBox x:Name="ScenarioList"/>
+        </GroupBox>
+    </Grid>
+</Window>
